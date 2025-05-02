@@ -1,26 +1,82 @@
 <!DOCTYPE html>
 <html>
-  <head>
-    <title><%= content_for(:title) || "Film Festival Management System" %></title>
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="mobile-web-app-capable" content="yes">
-    <%= csrf_meta_tags %>
-    <%= csp_meta_tag %>
+<head>
+  <title>FilmFestivalManagement</title>
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
 
-    <%= yield :head %>
+  <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+  <%= javascript_include_tag "application", "data-turbo-track": "reload", defer: true %>
 
-    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+  <style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background-color: #eef2f7; /* Light bluish-gray background */
+  }
 
-    <link rel="icon" href="/icon.png" type="image/png">
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/icon.png">
+  h1 {
+    font-size: 28px;
+    margin-bottom: 20px;
+    color: #333333; /* Dark gray headings */
+  }
 
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
-    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
-    <%= javascript_importmap_tags %>
-  </head>
+  .btn {
+    margin-right: 10px;
+    margin-bottom: 15px;
+    padding: 8px 16px;
+    background-color: #007bff; /* Bootstrap blue */
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+  }
+
+  .btn:hover {
+    background-color: #0056b3; /* Darker blue on hover */
+  }
+
+  input, select {
+    padding: 8px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    width: 260px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+  }
+
+  table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+    background-color: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); /* subtle shadow */
+  }
+
+  th {
+    background-color: #007bff; /* Blue header */
+    color: white;
+    padding: 12px;
+  }
+
+  td {
+    padding: 10px;
+    border: 1px solid #dddddd;
+  }
+
+  tr:nth-child(even) {
+    background-color: #f9f9f9; /* Light gray for even rows */
+  }
+
+  tr:hover {
+    background-color: #f1f1f1; /* Slightly darker hover effect */
+  }
+</style>
+
+
+</head>
+
 
   <body>
     <%= yield %>
