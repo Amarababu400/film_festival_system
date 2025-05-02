@@ -1,2 +1,53 @@
-<h1>Directors#index</h1>
-<p>Find me in app/views/directors/index.html.erb</p>
+<h1>Director Management</h1>
+<%= link_to "Back to Home", root_path, class: "btn btn-secondary" %>
+
+<select id="filter-nationality">
+  <option value="">All Nationalities</option>
+  <% @directors.pluck(:nationality).uniq.each do |nat| %>
+    <option value="<%= nat %>"><%= nat %></option>
+  <% end %>
+</select>
+
+<select id="filter-status">
+  <option value="">All Statuses</option>
+  <option value="First-time">First-time</option>
+  <option value="Returning">Returning</option>
+</select>
+
+<table id="director-table" class="table table-bordered">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Nationality</th>
+      <th>Filmography Count</th>
+      <th>Relationship Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @directors.each do |director| %>
+      <tr>
+        <td><%= director.name %></td>
+        <td><%= director.nationality %></td>
+        <td><%= director.filmography_count %></td>
+        <td><%= director.relationship_status %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<script>
+function applyFilters() {
+  let nationality = document.getElementById('filter-nationality').value;
+  let status = document.getElementById('filter-status').value;
+  let rows = document.querySelectorAll("#director-table tbody tr");
+
+  rows.forEach(row => {
+    let matchesNationality = !nationality || row.children[1].innerText === nationality;
+    let matchesStatus = !status || row.children[3].innerText === status;
+    row.style.display = (matchesNationality && matchesStatus) ? "" : "none";
+  });
+}
+
+document.getElementById('filter-nationality').addEventListener('change', applyFilters);
+document.getElementById('filter-status').addEventListener('change', applyFilters);
+</script>
