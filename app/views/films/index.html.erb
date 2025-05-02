@@ -1,2 +1,40 @@
-<h1>Films#index</h1>
-<p>Find me in app/views/films/index.html.erb</p>
+<h1>Film Management</h1>
+<%= link_to "Back to Home", root_path, class: "btn btn-secondary" %>
+
+<input type="text" id="film-search" placeholder="Search films...">
+
+<table id="film-table" class="table table-bordered">
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>Screening Date</th>
+      <th>Venue</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @films.each do |film| %>
+      <tr>
+        <td><%= film.title %></td>
+        <td><%= film.screening_date %></td>
+        <td><%= film.venue %></td>
+        <td><%= film.status %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<script>
+document.getElementById('film-search').addEventListener('input', function() {
+  let query = this.value.toLowerCase();
+  let rows = document.querySelectorAll("#film-table tbody tr");
+
+  rows.forEach(row => {
+    if (row.innerText.toLowerCase().includes(query)) {
+      row.style.display = "";
+    } else {
+      row.style.display = "none";
+    }
+  });
+});
+</script>
